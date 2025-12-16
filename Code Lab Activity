@@ -1,0 +1,107 @@
+# CODE LAB ACTIVITY: Python Inheritance
+
+print("=== SINGLE INHERITANCE ===")
+# 1. Single Inheritance
+class Person:
+    def greet(self):
+        print("Hello, I am a person.")
+
+class Student(Person):
+    def study(self):
+        print("I am studying.")
+
+s = Student()
+s.greet()   # inherited method
+s.study()
+
+
+print("\n=== MULTIPLE INHERITANCE ===")
+# 2. Multiple Inheritance
+class Athlete:
+    def __init__(self):
+        self.sport = "Basketball"
+
+class Artist:
+    def __init__(self):
+        self.art = "Painting"
+
+class TalentedStudent(Athlete, Artist):
+    def __init__(self):
+        Athlete.__init__(self)
+        Artist.__init__(self)
+
+    def show_talent(self):
+        print("Sport:", self.sport)
+        print("Art:", self.art)
+
+t = TalentedStudent()
+t.show_talent()
+
+
+print("\n=== MULTILEVEL INHERITANCE ===")
+# 3. Multilevel Inheritance
+class Animal:
+    def breathe(self):
+        print("I can breathe.")
+
+class Mammal(Animal):
+    def walk(self):
+        print("I can walk.")
+
+class Dog(Mammal):
+    def bark(self):
+        print("I can bark.")
+
+d = Dog()
+d.breathe()
+d.walk()
+d.bark()
+
+
+print("\n=== HIERARCHICAL INHERITANCE ===")
+# 4. Hierarchical Inheritance
+class Employee:
+    def work(self):
+        print("Employee is working.")
+
+class Manager(Employee):
+    def manage(self):
+        print("Manager is managing the team.")
+
+class Engineer(Employee):
+    def code(self):
+        print("Engineer is coding.")
+
+m = Manager()
+e = Engineer()
+
+m.work()
+m.manage()
+
+e.work()
+e.code()
+
+
+print("\n=== HYBRID INHERITANCE ===")
+# 5. Hybrid Inheritance
+class Device:
+    def power_on(self):
+        print("Device is powered on.")
+
+class Printer(Device):
+    def print_doc(self):
+        print("Printing document.")
+
+class Scanner(Device):
+    def scan_doc(self):
+        print("Scanning document.")
+
+class AllInOne(Printer, Scanner):
+    def fax(self):
+        print("Sending fax.")
+
+aio = AllInOne()
+aio.power_on()
+aio.print_doc()
+aio.scan_doc()
+aio.fax()
